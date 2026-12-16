@@ -93,3 +93,18 @@ vitrine ou un e-commerce. Elles priment sur toute commodité de développement.
 - `src/lib/auth.ts` — scrypt + sessions en base.
 - `src/app/api/billing/*` — checkout (REST Stripe sans SDK), confirm (retour),
   webhook (cycle de vie signé).
+
+
+## Addendum coordination et release — 16 décembre 2026
+
+Le plan directeur courant est `docs/coordination/PLAN-DIRECTEUR-FACTIQ-2026-12-16.md` et les prompts des agents sont dans `docs/agents/FACTIQ-PROMPTS-OPERATIONNELS-LOTS-00-10-2026-12-16.md`. Les règles comptables de ce fichier restent prioritaires et ne doivent pas être affaiblies.
+
+- Toute validation réglementaire ou fiscale doit être reliée à une source officielle actuelle et revue par un professionnel compétent avant toute revendication publique.
+- Un PDF/XML structurellement valide n'établit pas à lui seul la conformité de l'ensemble du processus de facturation électronique ni la transmission à une PDP.
+- Les factures émises restent immuables ; aucun numéro déjà attribué ne peut être réutilisé ; aucune arithmétique monétaire Float n'est admise.
+- `bun run db:push` inclut `--accept-data-loss` dans le script déclaré : ne jamais l'exécuter sur une base réelle. Les tests utilisent une base isolée.
+- Les identifiants de démonstration exposés dans README ne doivent pas être copiés dans les rapports ou les captures ; toute rotation de ces identifiants doit être faite avec contrôle du propriétaire et vérification de leur usage.
+- Stripe reste en sandbox ; aucune clé live, carte réelle, transaction, remboursement, migration destructive, suppression de pièce comptable, fusion ou déploiement sans autorisation explicite.
+- Une preuve de test doit être attachée au SHA réellement testé. Un test non exécuté est BLOQUÉ, jamais PASS.
+
+La PR documentaire du 16 décembre est en brouillon et ne modifie pas `main` tant qu'elle n'est pas fusionnée.
